@@ -32,6 +32,15 @@ CI (`.github/workflows/ci.yml`) runs all of them on every PR.
 - Never push to `main`, force-push or rewrite history. Never commit secrets or the owner's local paths beyond those already documented in `README.md`.
 - Never delete, skip or weaken a failing test.
 
+## Monthly factory check (scheduled task)
+
+The monthly scheduled task that checks Anthropic, Codex and Matt Pocock changes against this factory opens its PRs here. Its stored prompt says "draft PR, do not merge"; the owner replaced that on 2026-12-01 with these rules:
+
+- Open the PR **ready for review**, never as a draft: Codex does not review drafts.
+- Run the commands above first; a gate change comes with a test.
+- Fix every Codex P0/P1 finding and every CI failure, resolve the conversations, then comment `@codex review` so the final commit gets its own clean review.
+- Merge (squash) only after the owner says yes on a decision card, with CI green and Codex clean on the last commit.
+
 ## Code Review Rules
 
 Codex reads this section when it reviews a pull request. Flag as **P0** or **P1**:
