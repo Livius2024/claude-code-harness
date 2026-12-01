@@ -188,6 +188,7 @@ La noi, skill-urile, hook-urile și MCP-urile sunt deja globale. De aceea mapa c
 |---|---|
 | `CLAUDE.md` | Importă `AGENTS.md`, plus note doar pentru Claude |
 | `AGENTS.md` | Reguli comune pentru Claude și Codex, plus secțiunea „First session” |
+| `REVIEW.md` | Regulile de review pentru `/code-review` al lui Claude (din 2.1.333); trimite la aceleași P0/P1 din `AGENTS.md` pe care le citește Codex |
 | `DESIGN.md` | Sistemul vizual (gol până îl stabilești cu `impeccable`) |
 | `GLOSSARY.md`, `docs/adr/` | Vocabularul și deciziile (Matt Pocock `domain-modeling`) |
 | `.claude/settings.json` | Comenzile sigure permise; `db push` interzis |

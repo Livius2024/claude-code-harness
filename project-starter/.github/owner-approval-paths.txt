@@ -17,6 +17,7 @@ spec.md
 plan.md
 AGENTS.md
 CLAUDE.md
+REVIEW.md
 .claude/**
 .github/**
 scripts/check_acceptance.py
