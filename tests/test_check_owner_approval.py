@@ -13,6 +13,8 @@ PATTERNS = read_patterns(STARTER / ".github" / "owner-approval-paths.txt")
     [
         "spec.md",
         "AGENTS.md",
+        # Review rules for Claude's /code-review (Claude Code 2.1.333); a PR must not loosen them.
+        "REVIEW.md",
         ".github/workflows/ci.yml",
         ".claude/rules/factory.md",
         "docs/domain/vat.md",
@@ -119,5 +121,12 @@ def test_protected_file_with_a_non_ascii_name_needs_label(repo):
     # git quotes and octal-escapes non-ASCII paths unless asked for NUL-separated output.
     base = git(repo, "rev-parse", "HEAD")
     head = commit(repo, "docs/domain/Налог.md")
+    assert run(repo, base, head) == 1
+    assert run(repo, base, head, "owner-approved") == 0
+
+
+def test_review_rules_pr_needs_label(repo):
+    base = git(repo, "rev-parse", "HEAD")
+    head = commit(repo, "REVIEW.md")
     assert run(repo, base, head) == 1
     assert run(repo, base, head, "owner-approved") == 0
