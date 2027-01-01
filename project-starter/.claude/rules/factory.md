@@ -1,8 +1,8 @@
 # Software factory rules (cloud threads)
 
-This file has no `paths:` on purpose. Cloud threads in a claude.ai project load `CLAUDE.md`, `.claude/CLAUDE.md` and the root `.claude/rules/*.md` without `paths:` only. Hooks, `.claude/settings.json`, repo skills and `.mcp.json` do NOT run there, so every gate that matters lives in GitHub: the CI checks, the Codex review and the merge-on-green rule below (`docs/github-gates.md`). Roles and definitions are in `AGENTS.md`.
+This file has no `paths:` on purpose. Cloud threads in a claude.ai project load `CLAUDE.md`, `.claude/CLAUDE.md` and the root `.claude/rules/*.md` without `paths:`. They also load the repo's skills, agents and commands under `.claude/`. Hooks, `.claude/settings.json` and `.mcp.json` do NOT run there, so every gate that matters lives in GitHub: the CI checks, the Codex review and the merge-on-green rule below (`docs/github-gates.md`). Roles and definitions are in `AGENTS.md`.
 
-Skills in cloud threads: only the model-invoked Matt Pocock skills load there (`tdd`, `grilling`, `wizard`, `code-review`, `domain-modeling`, `diagnosing-bugs`, `codebase-design`, `research`, `prototype`, `writing-for-agents`, `resolving-merge-conflicts`). The user-invoked ones (`grill-with-docs`, `to-spec`, `to-tickets`, `implement-spec`, `handoff`, `retro`, `triage`) are not available, so the steps below name what to do by hand.
+Skills in cloud threads come from the owner's claude.ai account and from the repo's `.claude/skills/` (put a skill the project needs there). From the Matt Pocock set, Claude can call the model-invoked ones (`tdd`, `grilling`, `wizard`, `code-review`, `domain-modeling`, `diagnosing-bugs`, `codebase-design`, `research`, `prototype`, `writing-for-agents`, `resolving-merge-conflicts`). The user-invoked ones (`grill-with-docs`, `to-spec`, `to-tickets`, `implement-spec`, `handoff`, `retro`, `triage`) carry `disable-model-invocation`, so Claude cannot call them, and the steps below name what to do by hand.
 
 ## The flow
 
